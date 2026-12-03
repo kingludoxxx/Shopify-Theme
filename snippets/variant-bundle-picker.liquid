@@ -299,7 +299,7 @@
       {{ product_resource.selected_or_first_available_variant | json }}
     </script>
   </form>
-</variant-picker>
+</variant-picker>{%- comment -%} MB-BUNDLE-DEFAULT (Claude, Dec 3 2026, Brice-approved audit item 4): pdp-v1 opens on Buy 3, Get 1 Free (4 for $199, variant 56920466784587) when the URL has no ?variant. Buy 1 and Buy 2 stay selectable. Roll back by deleting from this comment to the endif. {%- endcomment -%}{%- if product_resource.id == 15626881532235 and product.id == product_resource.id and product.selected_variant == blank -%}<script>(function(){var SEL='variant-picker[data-product-id="15626881532235"] input[data-variant-id="56920466784587"]';function pick(){var i=document.querySelector(SEL);if(!i||i.checked)return;i.click();}if(window.customElements&&customElements.whenDefined){customElements.whenDefined('variant-picker').then(function(){setTimeout(pick,0);});}else{document.addEventListener('DOMContentLoaded',pick);}})();</script>{%- endif -%}
 
 {% stylesheet %}
   .variant-picker--bundle .bundle-picker {
